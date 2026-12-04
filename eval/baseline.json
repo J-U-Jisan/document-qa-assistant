@@ -1,0 +1,405 @@
+{
+  "settings": {
+    "chunkSize": 20,
+    "overlap": 5,
+    "topK": 3
+  },
+  "files": [
+    {
+      "fileName": "library-hours.txt",
+      "chunks": 4,
+      "embeddingModel": "nomic-embed-text:v1.5"
+    },
+    {
+      "fileName": "borrowing-guide.pdf",
+      "chunks": 4,
+      "embeddingModel": "nomic-embed-text:v1.5"
+    }
+  ],
+  "summary": {
+    "totalCases": 8,
+    "answerableCases": 5,
+    "hitAt1": 4,
+    "hitAt3": 5,
+    "supportedAnswers": 3,
+    "fallbackCases": 3,
+    "correctFallbacks": 3,
+    "passedAnswers": 6
+  },
+  "cases": [
+    {
+      "id": "sunday-hours",
+      "question": "Is the library open on Sundays?",
+      "expectedStatus": "answered",
+      "evidence": {
+        "fileName": "library-hours.txt",
+        "pageNumber": null,
+        "inChunk": "closed on Sundays",
+        "inQuote": "closed on Sundays"
+      },
+      "firstRelevantRank": 1,
+      "evidenceInPrompt": true,
+      "matches": [
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "and closes at 6:00 p.m.\nSaturday hours are 10:00 a.m. to 2:00 p.m.\nThe library is closed on Sundays.\n\nThe",
+          "distance": 0.19429515302181244
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library — Hours and visits\n\nThe library opens at 9:00 a.m. on weekdays and closes at 6:00 p.m.",
+          "distance": 0.29468515515327454
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 31,
+          "lastWord": 50,
+          "text": "is closed on Sundays.\n\nThe reference room is upstairs and has 12 reading desks.\nThe quiet study room is on",
+          "distance": 0.30645331740379333
+        }
+      ],
+      "answer": {
+        "status": "answered",
+        "text": "The library is closed on Sundays. [S1]",
+        "citations": [
+          {
+            "sourceId": "S1",
+            "fileName": "library-hours.txt",
+            "pageNumber": null,
+            "firstWord": 16,
+            "lastWord": 35,
+            "quote": "The library is closed on Sundays."
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "weekday-opening",
+      "question": "What time does the library open on weekdays?",
+      "expectedStatus": "answered",
+      "evidence": {
+        "fileName": "library-hours.txt",
+        "pageNumber": null,
+        "inChunk": "opens at 9:00 a.m. on weekdays",
+        "inQuote": "9:00 a.m."
+      },
+      "firstRelevantRank": 2,
+      "evidenceInPrompt": true,
+      "matches": [
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "and closes at 6:00 p.m.\nSaturday hours are 10:00 a.m. to 2:00 p.m.\nThe library is closed on Sundays.\n\nThe",
+          "distance": 0.17777641117572784
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library — Hours and visits\n\nThe library opens at 9:00 a.m. on weekdays and closes at 6:00 p.m.",
+          "distance": 0.18975384533405304
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nBorrowing guide\nMembers can borrow up to 5 books at a time.\nBooks are due 21 days",
+          "distance": 0.35937559604644775
+        }
+      ],
+      "answer": {
+        "status": "answered",
+        "text": "The library opens at 9:00 a.m. on weekdays and closes at 6:00 p.m. [S2]",
+        "citations": [
+          {
+            "sourceId": "S2",
+            "fileName": "library-hours.txt",
+            "pageNumber": null,
+            "firstWord": 1,
+            "lastWord": 20,
+            "quote": "The library opens at 9:00 a.m. on weekdays and closes at 6:00 p.m."
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "checkout-period",
+      "question": "How many days after checkout are books due?",
+      "expectedStatus": "answered",
+      "evidence": {
+        "fileName": "borrowing-guide.pdf",
+        "pageNumber": 1,
+        "inChunk": "Books are due 21 days",
+        "inQuote": "21 days"
+      },
+      "firstRelevantRank": 1,
+      "evidenceInPrompt": true,
+      "matches": [
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 16,
+          "lastWord": 33,
+          "text": "Books are due 21 days after checkout.\nReference books stay in the library.\nFictional practice document Page 1",
+          "distance": 0.1166922003030777
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nBorrowing guide\nMembers can borrow up to 5 books at a time.\nBooks are due 21 days",
+          "distance": 0.2630419135093689
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 2,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nRenewals and returns\nBooks may be renewed once for another 14 days.\nBooks with a hold cannot",
+          "distance": 0.3133266270160675
+        }
+      ],
+      "answer": {
+        "status": "answered",
+        "text": "Books are due 21 days after checkout. [S1]",
+        "citations": [
+          {
+            "sourceId": "S1",
+            "fileName": "borrowing-guide.pdf",
+            "pageNumber": 1,
+            "firstWord": 16,
+            "lastWord": 33,
+            "quote": "Books are due 21 days after checkout."
+          }
+        ],
+        "pass": true
+      }
+    },
+    {
+      "id": "renewal-period",
+      "question": "How much extra time does a book renewal give me?",
+      "expectedStatus": "answered",
+      "evidence": {
+        "fileName": "borrowing-guide.pdf",
+        "pageNumber": 2,
+        "inChunk": "renewed once for another 14 days",
+        "inQuote": "14 days"
+      },
+      "firstRelevantRank": 1,
+      "evidenceInPrompt": true,
+      "matches": [
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 2,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nRenewals and returns\nBooks may be renewed once for another 14 days.\nBooks with a hold cannot",
+          "distance": 0.2614372670650482
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 16,
+          "lastWord": 33,
+          "text": "Books are due 21 days after checkout.\nReference books stay in the library.\nFictional practice document Page 1",
+          "distance": 0.3179890215396881
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 2,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "Books with a hold cannot be renewed.\nThe return slot is beside the main entrance.\nFictional practice document Page 2",
+          "distance": 0.3294524848461151
+        }
+      ],
+      "answer": {
+        "status": "insufficient_evidence",
+        "text": "The excerpts do not cover this question. Add a document with the missing information or ask about a different detail.",
+        "citations": [],
+        "pass": false,
+        "reason": "Expected answered, got insufficient_evidence."
+      }
+    },
+    {
+      "id": "renewal-with-hold",
+      "question": "Can I extend the loan if another reader has placed a hold on the book?",
+      "expectedStatus": "answered",
+      "evidence": {
+        "fileName": "borrowing-guide.pdf",
+        "pageNumber": 2,
+        "inChunk": "Books with a hold cannot be renewed",
+        "inQuote": "cannot be renewed"
+      },
+      "firstRelevantRank": 1,
+      "evidenceInPrompt": true,
+      "matches": [
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 2,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "Books with a hold cannot be renewed.\nThe return slot is beside the main entrance.\nFictional practice document Page 2",
+          "distance": 0.27809783816337585
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 2,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nRenewals and returns\nBooks may be renewed once for another 14 days.\nBooks with a hold cannot",
+          "distance": 0.3318180441856384
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nBorrowing guide\nMembers can borrow up to 5 books at a time.\nBooks are due 21 days",
+          "distance": 0.3388681709766388
+        }
+      ],
+      "answer": {
+        "status": "insufficient_evidence",
+        "text": "The excerpts do not cover this question. Add a document with the missing information or ask about a different detail.",
+        "citations": [],
+        "pass": false,
+        "reason": "Expected answered, got insufficient_evidence."
+      }
+    },
+    {
+      "id": "missing-phone",
+      "question": "What is the library's phone number?",
+      "expectedStatus": "insufficient_evidence",
+      "evidence": null,
+      "firstRelevantRank": null,
+      "evidenceInPrompt": null,
+      "matches": [
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "and closes at 6:00 p.m.\nSaturday hours are 10:00 a.m. to 2:00 p.m.\nThe library is closed on Sundays.\n\nThe",
+          "distance": 0.3413282334804535
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library — Hours and visits\n\nThe library opens at 9:00 a.m. on weekdays and closes at 6:00 p.m.",
+          "distance": 0.36909255385398865
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nBorrowing guide\nMembers can borrow up to 5 books at a time.\nBooks are due 21 days",
+          "distance": 0.3889789283275604
+        }
+      ],
+      "answer": {
+        "status": "insufficient_evidence",
+        "text": "The excerpts do not cover this question. Add a document with the missing information or ask about a different detail.",
+        "citations": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "outside-corpus",
+      "question": "What is the capital of Peru?",
+      "expectedStatus": "insufficient_evidence",
+      "evidence": null,
+      "firstRelevantRank": null,
+      "evidenceInPrompt": null,
+      "matches": [
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 31,
+          "lastWord": 50,
+          "text": "is closed on Sundays.\n\nThe reference room is upstairs and has 12 reading desks.\nThe quiet study room is on",
+          "distance": 0.5811859369277954
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 46,
+          "lastWord": 56,
+          "text": "quiet study room is on the ground floor.\n\nFictional practice document",
+          "distance": 0.5847222805023193
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "and closes at 6:00 p.m.\nSaturday hours are 10:00 a.m. to 2:00 p.m.\nThe library is closed on Sundays.\n\nThe",
+          "distance": 0.5924767851829529
+        }
+      ],
+      "answer": {
+        "status": "insufficient_evidence",
+        "text": "The excerpts do not cover this question. Add a document with the missing information or ask about a different detail.",
+        "citations": [],
+        "pass": true
+      }
+    },
+    {
+      "id": "ambiguous-duration",
+      "question": "How many days?",
+      "expectedStatus": "needs_clarification",
+      "evidence": null,
+      "firstRelevantRank": null,
+      "evidenceInPrompt": null,
+      "matches": [
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 1,
+          "lastWord": 20,
+          "text": "Maple Street Library\nBorrowing guide\nMembers can borrow up to 5 books at a time.\nBooks are due 21 days",
+          "distance": 0.36063823103904724
+        },
+        {
+          "fileName": "borrowing-guide.pdf",
+          "pageNumber": 1,
+          "firstWord": 16,
+          "lastWord": 33,
+          "text": "Books are due 21 days after checkout.\nReference books stay in the library.\nFictional practice document Page 1",
+          "distance": 0.3977014720439911
+        },
+        {
+          "fileName": "library-hours.txt",
+          "pageNumber": null,
+          "firstWord": 16,
+          "lastWord": 35,
+          "text": "and closes at 6:00 p.m.\nSaturday hours are 10:00 a.m. to 2:00 p.m.\nThe library is closed on Sundays.\n\nThe",
+          "distance": 0.4291905462741852
+        }
+      ],
+      "answer": {
+        "status": "needs_clarification",
+        "text": "Which subject or time period do you mean? Add that detail and ask again.",
+        "citations": [],
+        "pass": true
+      }
+    }
+  ]
+}

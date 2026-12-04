@@ -1,0 +1,72 @@
+[
+  {
+    "id": "sunday-hours",
+    "question": "Is the library open on Sundays?",
+    "expectedStatus": "answered",
+    "evidence": {
+      "fileName": "library-hours.txt",
+      "pageNumber": null,
+      "inChunk": "closed on Sundays",
+      "inQuote": "closed on Sundays"
+    }
+  },
+  {
+    "id": "weekday-opening",
+    "question": "What time does the library open on weekdays?",
+    "expectedStatus": "answered",
+    "evidence": {
+      "fileName": "library-hours.txt",
+      "pageNumber": null,
+      "inChunk": "opens at 9:00 a.m. on weekdays",
+      "inQuote": "9:00 a.m."
+    }
+  },
+  {
+    "id": "checkout-period",
+    "question": "How many days after checkout are books due?",
+    "expectedStatus": "answered",
+    "evidence": {
+      "fileName": "borrowing-guide.pdf",
+      "pageNumber": 1,
+      "inChunk": "Books are due 21 days",
+      "inQuote": "21 days"
+    }
+  },
+  {
+    "id": "renewal-period",
+    "question": "How much extra time does a book renewal give me?",
+    "expectedStatus": "answered",
+    "evidence": {
+      "fileName": "borrowing-guide.pdf",
+      "pageNumber": 2,
+      "inChunk": "renewed once for another 14 days",
+      "inQuote": "14 days"
+    }
+  },
+  {
+    "id": "renewal-with-hold",
+    "question": "Can I extend the loan if another reader has placed a hold on the book?",
+    "expectedStatus": "answered",
+    "evidence": {
+      "fileName": "borrowing-guide.pdf",
+      "pageNumber": 2,
+      "inChunk": "Books with a hold cannot be renewed",
+      "inQuote": "cannot be renewed"
+    }
+  },
+  {
+    "id": "missing-phone",
+    "question": "What is the library's phone number?",
+    "expectedStatus": "insufficient_evidence"
+  },
+  {
+    "id": "outside-corpus",
+    "question": "What is the capital of Peru?",
+    "expectedStatus": "insufficient_evidence"
+  },
+  {
+    "id": "ambiguous-duration",
+    "question": "How many days?",
+    "expectedStatus": "needs_clarification"
+  }
+]
